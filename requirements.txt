@@ -1,0 +1,1 @@
+fastapi uvicorn pyodbc sqlalchemy python-dotenv

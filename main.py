@@ -1,13 +1,10 @@
 from fastapi import FastAPI
+from routes import users
 
-app = FastAPI()
+app = FastAPI(title="My API", version="1.0.0")
 
+app.include_router(users.router, prefix="/api", tags=["Users"])
 
 @app.get("/")
-def read_root():
-    return {"Hello": "World"}
-
-
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: str | None = None):
-    return {"item_id": item_id, "q": q}
+def root():
+    return {"status": "API running"}
